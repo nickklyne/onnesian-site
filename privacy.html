@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Onnesian</title>
+<meta name="description" content="A sound tool for game developers: babbling creature talk, like the villagers in cosy games. No real words, no AI. Windows, Mac and Android. Pay once, €19.">
+<style>
+  :root { --ink:#18171a; --grey:#6d6a70; --card:#fff; --p:#ff6b5e; --c:#ffb547; --f:#7cc4f2; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color:var(--ink);
+         background:linear-gradient(170deg,#ffd9d6 0%,#fbeaf0 45%,#eef3fb 100%); min-height:100vh; }
+  main { max-width:720px; margin:0 auto; padding:56px 20px 64px; }
+  .card { background:var(--card); border-radius:28px; padding:28px; margin-top:16px;
+          box-shadow:0 1px 2px rgb(0 0 0/.04), 0 12px 32px -12px rgb(60 30 40/.18); }
+  h1 { font-size:44px; line-height:1.05; letter-spacing:-.03em; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin-bottom:12px; }
+  .lead { color:var(--grey); font-size:19px; margin-top:12px; }
+  .price { display:flex; align-items:center; gap:16px; margin-top:24px; flex-wrap:wrap; }
+  .big { font-size:40px; font-weight:700; letter-spacing:-.03em; }
+  .big small { font-size:16px; color:var(--grey); font-weight:500; }
+  .btn { display:inline-flex; align-items:center; height:52px; padding:0 28px; border-radius:999px;
+         background:var(--ink); color:#fff; font-weight:600; text-decoration:none; }
+  .soon { background:#c9c6cc; pointer-events:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .grid .card { margin:0; }
+  .badge { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:700;
+           font-size:14px; margin-bottom:12px; }
+  .grid p, .card li, .fine { color:var(--grey); }
+  ul { padding-left:20px; } li + li { margin-top:6px; }
+  footer { color:var(--grey); font-size:14px; text-align:center; margin-top:32px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1 style="font-size:34px">Privacy</h1>
+    <p class="fine" style="margin-top:8px">Last updated 5 December 2026</p>
+    <h2 style="margin-top:24px">The short version</h2>
+    <p>Onnesian works on your device. Your recordings, voices and exported files never leave it, unless you send them somewhere yourself. We don't sell or share any data.</p>
+    <h2 style="margin-top:24px">What the app sends</h2>
+    <ul>
+      <li>When you enter a license key, and about once a week after that, the app sends the key and an anonymous device code (a scrambled number, not your name or hardware ID) to Polar, our payment provider, to check the key is valid. Nothing else.</li>
+      <li>No analytics, no ads, no tracking, no account.</li>
+    </ul>
+    <h2 style="margin-top:24px">Buying</h2>
+    <p>Payments are handled by <a href="https://polar.sh">Polar</a>, the merchant of record. Polar receives your email, payment and billing details to process the order and send your key; see Polar's own privacy policy. We see your email and order in Polar to give support.</p>
+    <h2 style="margin-top:24px">Your rights</h2>
+    <p>Ask us to see or delete the order data we can access by replying to your receipt email. Recordings on your device are yours: delete a voice in the app and it is gone.</p>
+  </div>
+  <footer><a href="./">Onnesian</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</main>
+</body>
+</html>
