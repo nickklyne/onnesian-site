@@ -12,18 +12,19 @@
 <style>
   /* the app's own look (web/app/app.css v9): sky, clouds, trees and grass, white pixel cards with the warm stepped
      outline, Geist, titles in white with the line-blue outline */
+  @font-face { font-family:"Geist"; src:url("fonts/Geist.ttf") format("truetype"); font-weight:100 900; font-display:swap; }
   :root { --sky:#0f9bf3; --line:#0c4a86; --deep:#0a3563; --ink:#141316; --grey:#5d5962; --red:#e8503f;
           --pxf: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'19'%20height%3D'19'%20shape-rendering%3D'crispEdges'%3E%3Crect%20x%3D'6'%20y%3D'0'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'1'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'1'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'13'%20y%3D'1'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'2'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'2'%20width%3D'11'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'15'%20y%3D'2'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'3'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'13'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'16'%20y%3D'3'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'4'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'4'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'4'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'5'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'5'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'6'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'6'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'6'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'7'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'7'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'7'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'8'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'8'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'8'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'9'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'9'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'9'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'10'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'10'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'10'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'11'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'11'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'11'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'2'%20y%3D'12'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'18'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'13'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'13'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'13'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'3'%20y%3D'14'%20width%3D'13'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'16'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'17'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'4'%20y%3D'15'%20width%3D'11'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'15'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'16'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'16'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'16'%20width%3D'2'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'6'%20y%3D'16'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'13'%20y%3D'16'%20width%3D'2'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'15'%20y%3D'16'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'17'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'17'%20width%3D'7'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'13'%20y%3D'17'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'18'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3C%2Fsvg%3E"); }
   * { box-sizing:border-box; margin:0; }
   body { font:17px/1.55 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink);
-         background:url(img/clouds.png) 0 4px / 1800px 220px repeat-x, url(img/sky.png) 0 0 / 16px 220px repeat-x, var(--sky);
+         background:url(img/clouds.png) var(--cloudx, 0px) 4px / 1800px 220px repeat-x, url(img/sky.png) 0 0 / 16px 220px repeat-x, var(--sky);
          min-height:100vh; image-rendering:pixelated; }
   main { max-width:760px; margin:0 auto; padding:40px 20px 0; }
   .hero { text-align:center; }
   .hero img { width:220px; height:auto; image-rendering:pixelated; }
   .title { color:#fff; font-weight:800; letter-spacing:-.01em;
            text-shadow:-2px 0 var(--line),2px 0 var(--line),0 -2px var(--line),0 2px var(--line),-2px -2px var(--line),2px -2px var(--line),-2px 2px var(--line),2px 2px var(--line),0 4px var(--deep); }
-  .hero .title { font-size:32px; margin-top:8px; }
+  .slogan { display:block; width:408px; max-width:86vw; height:auto; margin:10px auto 0; image-rendering:pixelated; }
   .hero p { color:#fff; font-size:19px; margin:10px auto 0; max-width:520px; font-weight:600; text-shadow:0 2px var(--line); }
   .card { border:0 solid transparent; border-image:var(--pxf) 9 fill / 18px stretch; padding:26px 28px; margin-top:18px;
           filter:drop-shadow(0 8px 18px rgb(10 53 99 / .25)); }
@@ -43,8 +44,16 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 18px; }
   ul { padding-left:20px; } li + li { margin-top:6px; }
   a { color:inherit; }
-  .ground { height:150px; margin-top:40px; background:url(img/grass.png) 0 100% / 164px 26px repeat-x, url(img/trees.png) 0 calc(100% - 18px) / 394px 122px repeat-x; }
-  footer { background:#f6f4f7; text-align:center; padding:18px 20px 26px; color:var(--grey); font-size:15px; }
+  .ground { height:122px; margin-top:40px; image-rendering:pixelated; background:url(img/trees_sway.png) center 0 / 394px 488px repeat-x;
+            animation:sway 5.2s step-end infinite; }
+  @keyframes sway { 0% { background-position-y:0; } 30% { background-position-y:-122px; } 38% { background-position-y:-244px; }
+    54% { background-position-y:-122px; } 62% { background-position-y:0; } 84% { background-position-y:-366px; } 92%, 100% { background-position-y:0; } }
+  footer { position:relative; text-align:center; padding:34px 20px 28px; color:var(--grey); font-size:15px;
+           background:linear-gradient(#23793a, #23793a) 0 0 / 100% 20px no-repeat, #f6f4f7; }
+  footer::before { content:""; position:absolute; left:0; right:0; top:-22px; height:26px; image-rendering:pixelated;
+                   background:url(img/grass.png) 0 0 / 164px 26px repeat-x; }
+  footer span { position:relative; }
+  @media (prefers-reduced-motion: reduce) { .ground { animation:none; } }
   @media (max-width:520px) { .card { padding:22px 20px; } .big { font-size:34px; } .shots img { border-radius:14px; } }
 </style>
 </head>
@@ -52,7 +61,7 @@
 <main>
   <div class="hero">
     <img src="img/logo.png" alt="Onnesian">
-    <div class="title">Fluent in nonsense</div>
+    <img class="slogan" src="img/slogan.png" alt="fluent in nonsense" width="204" height="41">
     <p>Talk and sing in pure babble, in your own voice.</p>
   </div>
 
@@ -93,8 +102,10 @@
   </div>
 </main>
 <div class="ground" aria-hidden="true"></div>
-<footer>Onnesian · made by Klyne · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<footer><span>Onnesian · made by Nick · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
 <script>
+  // the clouds drift right to left in whole art pixels, as in the app (web/app/main.js)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let cx = 0; setInterval(() => { if (document.hidden) return; cx = (cx - 2) % 1800; document.body.style.setProperty('--cloudx', cx + 'px'); }, 250); }
   // the Polar checkout link goes here once the shop is set up (research/POLAR_SETUP.md step 8); empty = Coming soon
   const CHECKOUT = '';
   if (CHECKOUT) { const b = document.getElementById('buy'); b.href = CHECKOUT; b.textContent = 'Buy Onnesian'; b.classList.remove('soon'); }
