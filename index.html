@@ -3,79 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onnesian: cute gibberish creature talk for your game</title>
-<meta name="description" content="A sound tool for game developers: babbling creature talk, like the villagers in cosy games. No real words, no AI. Windows, Mac and Android. Pay once, €19.">
+<title>Onnesian: fluent in nonsense</title>
+<meta name="description" content="Read six short sentences out loud and Onnesian turns your voice into babble. Talk and sing in a language that doesn't exist. iPhone, iPad, Android, Mac and Windows. 19 euro once.">
+<meta property="og:title" content="Onnesian: fluent in nonsense">
+<meta property="og:description" content="Talk and sing in pure babble, in your own voice.">
+<meta property="og:image" content="https://nickklyne.github.io/onnesian-site/img/lockup_on_sky.png">
+<link rel="icon" href="img/icon_180.png">
 <style>
-  :root { --ink:#18171a; --grey:#6d6a70; --card:#fff; --p:#ff6b5e; --c:#ffb547; --f:#7cc4f2; }
+  /* the app's own look (web/app/app.css v9): sky, clouds, trees and grass, white pixel cards with the warm stepped
+     outline, Geist, titles in white with the line-blue outline */
+  :root { --sky:#0f9bf3; --line:#0c4a86; --deep:#0a3563; --ink:#141316; --grey:#5d5962; --red:#e8503f;
+          --pxf: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'19'%20height%3D'19'%20shape-rendering%3D'crispEdges'%3E%3Crect%20x%3D'6'%20y%3D'0'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'1'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'1'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'13'%20y%3D'1'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'2'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'2'%20width%3D'11'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'15'%20y%3D'2'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'3'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'13'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'16'%20y%3D'3'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'4'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'4'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'4'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'5'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'5'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'6'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'6'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'6'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'7'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'7'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'7'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'8'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'8'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'8'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'9'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'9'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'9'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'10'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'10'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'10'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'11'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'11'%20width%3D'17'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'18'%20y%3D'11'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'0'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'2'%20y%3D'12'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'18'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'13'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'13'%20width%3D'15'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'17'%20y%3D'13'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'1'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'3'%20y%3D'14'%20width%3D'13'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'16'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'17'%20y%3D'14'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'2'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'4'%20y%3D'15'%20width%3D'11'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'15'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'16'%20y%3D'15'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'3'%20y%3D'16'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'16'%20width%3D'2'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'6'%20y%3D'16'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ffffff'%2F%3E%3Crect%20x%3D'13'%20y%3D'16'%20width%3D'2'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'15'%20y%3D'16'%20width%3D'1'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'4'%20y%3D'17'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'17'%20width%3D'7'%20height%3D'1'%20fill%3D'%23f6ecec'%2F%3E%3Crect%20x%3D'13'%20y%3D'17'%20width%3D'2'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3Crect%20x%3D'6'%20y%3D'18'%20width%3D'7'%20height%3D'1'%20fill%3D'%23ecd3d3'%2F%3E%3C%2Fsvg%3E"); }
   * { box-sizing:border-box; margin:0; }
-  body { font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color:var(--ink);
-         background:linear-gradient(170deg,#ffd9d6 0%,#fbeaf0 45%,#eef3fb 100%); min-height:100vh; }
-  main { max-width:720px; margin:0 auto; padding:56px 20px 64px; }
-  .card { background:var(--card); border-radius:28px; padding:28px; margin-top:16px;
-          box-shadow:0 1px 2px rgb(0 0 0/.04), 0 12px 32px -12px rgb(60 30 40/.18); }
-  h1 { font-size:44px; line-height:1.05; letter-spacing:-.03em; }
-  h2 { font-size:22px; letter-spacing:-.02em; margin-bottom:12px; }
-  .lead { color:var(--grey); font-size:19px; margin-top:12px; }
-  .price { display:flex; align-items:center; gap:16px; margin-top:24px; flex-wrap:wrap; }
-  .big { font-size:40px; font-weight:700; letter-spacing:-.03em; }
+  body { font:17px/1.55 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+         background:url(img/clouds.png) 0 4px / 1800px 220px repeat-x, url(img/sky.png) 0 0 / 16px 220px repeat-x, var(--sky);
+         min-height:100vh; image-rendering:pixelated; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 0; }
+  .hero { text-align:center; }
+  .hero img { width:220px; height:auto; image-rendering:pixelated; }
+  .title { color:#fff; font-weight:800; letter-spacing:-.01em;
+           text-shadow:-2px 0 var(--line),2px 0 var(--line),0 -2px var(--line),0 2px var(--line),-2px -2px var(--line),2px -2px var(--line),-2px 2px var(--line),2px 2px var(--line),0 4px var(--deep); }
+  .hero .title { font-size:32px; margin-top:8px; }
+  .hero p { color:#fff; font-size:19px; margin:10px auto 0; max-width:520px; font-weight:600; text-shadow:0 2px var(--line); }
+  .card { border:0 solid transparent; border-image:var(--pxf) 9 fill / 18px stretch; padding:26px 28px; margin-top:18px;
+          filter:drop-shadow(0 8px 18px rgb(10 53 99 / .25)); }
+  h2 { font-size:22px; margin-bottom:8px; }
+  .card p + p { margin-top:10px; }
+  .grey { color:var(--grey); }
+  .price { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; text-align:center; }
+  .big { font-size:40px; font-weight:800; }
   .big small { font-size:16px; color:var(--grey); font-weight:500; }
-  .btn { display:inline-flex; align-items:center; height:52px; padding:0 28px; border-radius:999px;
-         background:var(--ink); color:#fff; font-weight:600; text-decoration:none; }
-  .soon { background:#c9c6cc; pointer-events:none; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-  .grid .card { margin:0; }
-  .badge { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:700;
-           font-size:14px; margin-bottom:12px; }
-  .grid p, .card li, .fine { color:var(--grey); }
+  .buy { display:inline-flex; align-items:center; height:56px; padding:0 30px; border-radius:16px; background:var(--red);
+         color:#fff; font-weight:800; font-size:19px; text-decoration:none; box-shadow:0 5px 0 #a8321f; }
+  .buy:active { transform:translateY(3px); box-shadow:0 2px 0 #a8321f; }
+  .buy.soon { background:#b9b5bd; box-shadow:0 5px 0 #8d8992; pointer-events:none; }
+  .shots { display:flex; gap:14px; justify-content:center; margin-top:22px; }
+  .shots img { width:30%; max-width:220px; height:auto; border-radius:22px; image-rendering:auto;
+               filter:drop-shadow(0 8px 18px rgb(10 53 99 / .3)); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 18px; }
   ul { padding-left:20px; } li + li { margin-top:6px; }
   a { color:inherit; }
-  footer { color:var(--grey); font-size:14px; text-align:center; margin-top:32px; }
+  .ground { height:150px; margin-top:40px; background:url(img/grass.png) 0 100% / 164px 26px repeat-x, url(img/trees.png) 0 calc(100% - 18px) / 394px 122px repeat-x; }
+  footer { background:#f6f4f7; text-align:center; padding:18px 20px 26px; color:var(--grey); font-size:15px; }
+  @media (max-width:520px) { .card { padding:22px 20px; } .big { font-size:34px; } .shots img { border-radius:14px; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="card">
-    <h1>Onnesian</h1>
-    <p class="lead">A sound tool for game developers: cute babbling creature talk for your characters, like the villagers in cosy games. Record a short script once, and Onnesian chops it into tiny syllable sounds, speeds them up and plays them in the rhythm of the text you type. The result is chirpy gibberish: it never says real words.</p>
-    <div class="price">
-      <span class="big">€19 <small>once, yours forever</small></span>
-      <a class="btn soon" id="buy" href="#">Coming soon</a>
-    </div>
+  <div class="hero">
+    <img src="img/logo.png" alt="Onnesian">
+    <div class="title">Fluent in nonsense</div>
+    <p>Talk and sing in pure babble, in your own voice.</p>
   </div>
 
-  <div class="grid" style="margin-top:16px">
-    <div class="card"><div class="badge" style="background:#ffe3e0;color:var(--p)">1</div><h2>Record</h2><p>Read a short script into your phone in a quiet room. It becomes a box of tiny syllable sounds.</p></div>
-    <div class="card"><div class="badge" style="background:#fff0d6;color:#c77d00">2</div><h2>Type</h2><p>Write a line. It becomes babble in the line's rhythm, with sliders for pitch, speed and excitement.</p></div>
-    <div class="card"><div class="badge" style="background:#e1f1fc;color:#2f7fb5">3</div><h2>Export</h2><p>Clean WAV or OGG files, one line or a whole script at once.</p></div>
+  <div class="shots">
+    <img src="img/3_talk.png" alt="Talk: type a line and hear it as babble" width="520" height="1125">
+    <img src="img/4_sing.png" alt="Sing: notes on a piano roll" width="520" height="1125">
+    <img src="img/2_record.png" alt="Record: six short sentences" width="520" height="1125">
   </div>
 
   <div class="card">
-    <h2>What you get</h2>
-    <ul>
-      <li>Unlimited lines, exported as WAV or OGG</li>
-      <li>Batch export: a script or CSV with [NPC_1]: tags becomes a zip with one file per line</li>
-      <li>Sound sets you can save and back up, so you only record once</li>
-      <li>A soft "console speaker" filter so phone recordings sound smooth</li>
-      <li>Windows, Mac and Android. One key works on 3 of your devices</li>
-      <li>Free updates</li>
-    </ul>
-    <p class="fine" style="margin-top:14px">The free preview plays short lines inside the app. Saving files needs the full version.</p>
+    <p>Read six short sentences out loud. That takes about a minute.</p>
+    <p>Onnesian cuts your recording into tiny sounds and puts them back together as babble. Type anything and you hear it in your own voice, in a language that doesn't exist. Speed it up and it chirps. Slow it down and it mumbles like a grumpy uncle.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2 class="title">Talk</h2><p>Pick a mood. Make it a question. Drag the play button up or down to change the pitch. Add echo, radio, underwater, robot or a whisper. Turn your voice into a cat, a dog, a duck or a frog.</p></div>
+    <div class="card"><h2 class="title">Sing</h2><p>Draw notes on the piano roll, roll the dice for a random tune, hum one, or open a MIDI file you already have.</p></div>
+    <div class="card"><h2 class="title">Scripts for games</h2><p>Paste a script with tags like [NPC_1]: and every character gets a voice of its own. Save the lines as WAV or OGG, one file each, and drop them straight into your project.</p></div>
+    <div class="card"><h2 class="title">Ready-made voices</h2><p>No time to record? Pick a kid, a grandma, a robot or a tiny critter.</p></div>
+  </div>
+
+  <div class="card price">
+    <span class="big">€19 <small>once, yours to keep</small></span>
+    <a class="buy soon" id="buy" href="#">Coming soon</a>
   </div>
 
   <div class="card">
     <h2>Good to know</h2>
     <ul>
-      <li>Your recordings stay on your device. No account, no tracking, nothing uploaded.</li>
-      <li>No AI and no voice cloning: it is plain sample playback with pitch and speed changes, and the output is unintelligible by design. Record only your own voice, or one you have permission to use.</li>
-      <li>Payment, VAT and your license key are handled by Polar, our merchant of record.</li>
-      <li>Mac: the app is not from the App Store. The first time, allow it once under System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</li>
-      <li>Windows: the app is new, so Windows may say "Windows protected your PC". Click More info, then Run anyway. It asks once.</li>
-      <li>Android: the app is installed from the download file, not from the Play Store. Open the file and allow installing from that app when Android asks.</li>
-      <li>Not happy? Full refund within 14 days, no questions asked. Reply to your receipt email.</li>
+      <li>iPhone, iPad, Android, Mac and Windows. One key works on three of your devices.</li>
+      <li>Free to try. The full version saves your lines as sound files.</li>
+      <li>Your recordings stay on your device. No account, no ads, nothing tracking you.</li>
+      <li>No AI. Onnesian plays back your own recorded sounds and never clones a voice. Record only your own voice, or one you have permission to use.</li>
+      <li>What you make is yours, also in games you sell.</li>
+      <li>Payment, VAT and your license key are handled by Polar, the shop that sells Onnesian for us.</li>
+      <li>Not happy? Full refund within 14 days. Reply to your receipt email.</li>
     </ul>
   </div>
-
-  <footer>Onnesian · made by Klyne · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
 </main>
+<div class="ground" aria-hidden="true"></div>
+<footer>Onnesian · made by Klyne · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+  // the Polar checkout link goes here once the shop is set up (research/POLAR_SETUP.md step 8); empty = Coming soon
+  const CHECKOUT = '';
+  if (CHECKOUT) { const b = document.getElementById('buy'); b.href = CHECKOUT; b.textContent = 'Buy Onnesian'; b.classList.remove('soon'); }
+</script>
 </body>
 </html>
